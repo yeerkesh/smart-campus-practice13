@@ -1,5 +1,6 @@
 // ui.js — presentation only: builds DOM from data. No business rules, no state.
 import { formatTime, toMs } from "./time.js";
+import { MAX_DURATION_MIN } from "./availability.js";
 
 export function renderRoomList(container, rooms, selectedId) {
   container.textContent = "";
@@ -49,8 +50,20 @@ export const REASON_MESSAGES = {
   PAST_TIME: "The start time must be in the future.",
 };
 
-export function renderReason(el, code) {
-  const text = code ? REASON_MESSAGES[code] : "";
+// Practice #13 / Issue #1: clearer feedback when the duration is over the limit.
+// Message only: it never changes an availability decision.
+export function reasonMessage(code, request) {
+  if (code === "INVALID_TIME" && request) {
+    const minutes = Math.round((toMs(request.end) - toMs(request.start)) / 60000);
+    if (minutes > MAX_DURATION_MIN) {
+      return `Invalid time range: duration must be ${MAX_DURATION_MIN} minutes or less, but you requested ${minutes} minutes. Please shorten the booking.`;
+    }
+  }
+  return code ? REASON_MESSAGES[code] : "";
+}
+
+export function renderReason(el, code, request) {
+  const text = reasonMessage(code, request);
   el.textContent = text ?? "";
   el.hidden = !text;
 }
