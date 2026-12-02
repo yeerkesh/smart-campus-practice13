@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Campus - Room Availability</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <h1 class="page__title">Smart Campus</h1>
+        <p class="page__subtitle">Room availability checker</p>
+      </header>
+
+      <section class="card" aria-label="Find a room">
+        <h3 class="bookings__title">Find a room</h3>
+        <div class="form">
+          <label class="field">
+            <span class="field__label">Attendees</span>
+            <input class="field__input" type="number" id="attendees" min="1" value="1" />
+          </label>
+
+          <div id="equipment">
+            <span class="field__label">Required equipment</span>
+            <label class="check"><input type="checkbox" value="projector" /><span>Projector</span></label>
+            <label class="check"><input type="checkbox" value="whiteboard" /><span>Whiteboard</span></label>
+            <label class="check"><input type="checkbox" value="computers" /><span>Computers</span></label>
+            <label class="check"><input type="checkbox" value="video-conference" /><span>Video conference</span></label>
+          </div>
+        </div>
+
+        <ul class="bookings__list" id="rooms-list"></ul>
+        <p class="room-meta" id="rooms-empty" role="status" hidden>
+          No rooms match your requirements. Try fewer attendees or less equipment.
+        </p>
+      </section>
+
+      <section class="card" aria-label="Room information">
+        <div class="room-head">
+          <div>
+            <h2 class="room-name" id="room-name">No room selected</h2>
+            <p class="room-meta">Current time: <time id="now">2026-10-28 10:00</time></p>
+          </div>
+        </div>
+
+        <div class="bookings">
+          <h3 class="bookings__title">Existing bookings</h3>
+          <ul class="bookings__list" id="bookings-list"></ul>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Check availability form">
+        <form id="check-form" class="form" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span class="field__label">Start time</span>
+              <input class="field__input" type="time" id="start" value="13:00" required />
+            </label>
+            <label class="field">
+              <span class="field__label">End time</span>
+              <input class="field__input" type="time" id="end" value="14:00" required />
+            </label>
+          </div>
+
+          <button type="submit" class="btn">Check availability</button>
+        </form>
+
+        <p id="result" class="result result--idle" role="status" aria-live="polite">
+          Enter a time range and check availability.
+        </p>
+        <p id="reason" class="room-meta" role="status" hidden></p>
+
+        <button type="button" id="explain-btn" class="btn btn--secondary" hidden>
+          Explain availability
+        </button>
+        <div id="explanation" class="explanation" role="note" hidden></div>
+      </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
