@@ -73,7 +73,7 @@ function runCheck() {
   const result = checkRoomAvailability(room, request, NOW);
   const reasonCode = getReasonCode(room.bookings, request, NOW, { blocked: room.blocked });
   renderResult(resultEl, `${room.id}: ${result}`, result === "Available" ? "ok" : "bad");
-  renderReason(reasonEl, reasonCode); // AC6: say why
+  renderReason(reasonEl, reasonCode, request); // AC6: say why
   lastExplanationInput = {
     roomLabel: room.id,
     start: request.start,
